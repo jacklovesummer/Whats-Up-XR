@@ -50,18 +50,13 @@ export interface XRApp {
   description: string;
   descriptionZh: string;
   rating: number;
-  mediaScore: string;
+  /** Fix: Added mediaScore to resolve errors in data.ts */
+  mediaScore?: string;
   image: string;
   releaseDate: string;
-  status?: AppStatus; // Defaults to Approved for mock data
+  /** Fix: status made optional to accommodate static data that is initialized later */
+  status?: AppStatus;
 }
 
-export interface FilterState {
-  search: string;
-  platform: Platform | 'All';
-  type: AppType | 'All';
-  mode: XRMode | 'All';
-}
-
-export type Language = 'en' | 'zh';
 export type ViewState = 'home' | 'login' | 'admin' | 'submit';
+export type Language = 'en' | 'zh';
